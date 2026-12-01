@@ -1,0 +1,42 @@
+{
+  "runtimeVersion": "2024.6.0",
+  "runtime": {
+    "name": "openvino-node-2024.6.0-win-x64.tar.gz",
+    "url": "https://storage.openvinotoolkit.org/repositories/openvino/nodejs_bindings/2024.6.0/win32/openvino_nodejs_bindings_win32_2024.6.0_x64.tar.gz",
+    "size": 33637368,
+    "sha256": "8d80f753a57550e23035b99bb9ea7e4ab64d59f8041d1fc072b3d0edb50162bf"
+  },
+  "model": {
+    "id": "multilingual-e5-small",
+    "name": "Multilingual E5 Small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "dimension": 384,
+    "tokens": 512,
+    "files": [
+      {
+        "name": "openvino_model.xml",
+        "url": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/openvino/openvino_model.xml",
+        "size": 363385,
+        "sha256": "d5268b47f8d05ca885ffbc77f136c3406ac6acdf85c482caec66eebab7fa5176"
+      },
+      {
+        "name": "openvino_model.bin",
+        "url": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/openvino/openvino_model.bin",
+        "size": 470027936,
+        "sha256": "22f5a10ec005a1606ec42758dedd52b59dfcb6e3d85de0b6b86946d0bc6cf232"
+      },
+      {
+        "name": "tokenizer.json",
+        "url": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/tokenizer.json",
+        "size": 17082730,
+        "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+      },
+      {
+        "name": "tokenizer_config.json",
+        "url": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/tokenizer_config.json",
+        "size": 443,
+        "sha256": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+allowBuilds:
+  openvino-node: false
+minimumReleaseAgeExclude:
+  - electron@45.3.0
+  - tldts-core@7.4.28
+  - tldts@7.4.28

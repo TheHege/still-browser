@@ -1,0 +1,17 @@
+:root{color:#3e354d;background:#f3eff7}
+.private{background:radial-gradient(ellipse at 90% 20%,#e6ddee 0,transparent 50%),#f3eff7}
+.private h1{font-size:62px;letter-spacing:-3px}
+.private h1 span{color:#9b82b1}
+.private .eyebrow,.private .small-label{color:#8c789c}
+.private .mint-dot{background:#a188b6}
+.private .intro,.private .home-bottom p{color:#94849d}
+.private .search{border-color:#e1d5e9}
+.private .search button{background:#644d79}
+.private .search input{color:#59476b}
+.private .quick-links a{background:#ede5f1;border-color:#ded2e7}
+.private .quick-links a:hover{background:#e4d7ec}
+.private .quick-links a span,.private .search>span{color:#9a83ac}
+.private .home-bottom{border-color:#dcd0e4}
+.private .outline-mark{color:#bda5cb}
+.private .orb{border-color:#dfd0e9;box-shadow:0 0 0 35px #dfd0e91a,0 0 0 70px #dfd0e91a,0 0 0 105px #dfd0e91a}
+@media(max-width:900px){.private h1{font-size:48px}}

@@ -1,0 +1,8 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'"><title>Дерево вкладок · Still</title><link rel="stylesheet" href="tab-tree.css"></head><body>
+<section id="panel" aria-label="Дерево открытых вкладок">
+  <header><div><span class="eyebrow">STILL / РАБОЧЕЕ ПРОСТРАНСТВО</span><h1>Дерево вкладок <span id="total">0</span></h1></div><div class="header-actions"><button id="pin" title="Закрепить панель" aria-label="Закрепить панель" aria-pressed="false">◇</button><button id="close" title="Закрыть · Esc" aria-label="Закрыть дерево">×</button></div></header>
+  <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Найти вкладку…" aria-label="Найти вкладку" autocomplete="off"></label>
+  <div class="tools"><span id="summary">Открытые страницы</span><button id="expand-all" title="Развернуть все ветки">Развернуть</button><button id="collapse-all" title="Свернуть все ветки">Свернуть</button></div>
+  <div id="trees" role="tree" aria-label="Открытые вкладки"></div>
+  <footer><span><i></i> Ссылки образуют дочерние ветки</span><span>Esc — закрыть</span></footer>
+</section><script src="tab-tree.js"></script></body></html>

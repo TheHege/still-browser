@@ -1,0 +1,1 @@
+#toggle-tab-tree{display:flex;align-items:center;justify-content:center;width:32px;min-width:32px;height:30px;color:#9fb8b0;border:1px solid #34473f;border-radius:8px}#toggle-tab-tree:hover,#toggle-tab-tree.active{background:#30483f;border-color:#6c9d87;color:#c5f0da}@media(max-width:1050px){.brand{min-width:100px}.brand .version{display:none}}

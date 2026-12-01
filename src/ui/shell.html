@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+  <title>Still</title>
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="privacy.css">
+  <link rel="stylesheet" href="tab-tree-button.css">
+</head>
+<body>
+  <header>
+    <div class="tabbar">
+      <div class="brand"><span class="mark">◐</span> still<span class="version">preview</span></div>
+      <button id="toggle-tab-tree" aria-label="Дерево вкладок" aria-expanded="false" title="Наведи, чтобы открыть дерево вкладок. Нажми, чтобы закрепить. Ctrl+Shift+E."><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3v12h5M4 7h5M12 7h4M12 15h4" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="5" width="4" height="4" rx="1" fill="currentColor"/><rect x="9" y="13" width="4" height="4" rx="1" fill="currentColor"/><circle cx="4" cy="3" r="2" fill="currentColor"/></svg></button>
+      <div id="tabs" role="tablist" aria-label="Вкладки"></div>
+      <button id="new-tab" class="icon" title="Новая вкладка · Ctrl+T" aria-label="Новая вкладка">+</button>
+      <div class="privacy-actions">
+        <button id="hide-to-tray" class="tray-action" title="Свернуть окно в трей. Вернуть: значок Still или Ctrl+Alt+S." aria-label="Свернуть в трей">↘ <span>В трей</span></button>
+        <button id="toggle-taskbar" class="tray-action taskbar-action" aria-pressed="false" title="Убрать кнопку с панели задач, сохранив окно открытым.">▱ <span>Без панели</span></button>
+        <button id="new-private-tab" class="private-action" title="Новая вкладка инкогнито · Ctrl+Shift+N. Данные сайтов удаляются после закрытия всех вкладок инкогнито.">◉ <span>Инкогнито</span></button>
+        <button id="toggle-capture" class="capture-action" aria-pressed="false" title="Запросить исключение окна из захвата экрана. Поддерживается не всеми способами записи. Приложение остаётся видимым в диспетчере задач.">▣ <span id="capture-label">Захват: обычный</span></button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="nav-group">
+        <button id="back" class="icon" title="Назад" aria-label="Назад">←</button>
+        <button id="forward" class="icon" title="Вперёд" aria-label="Вперёд">→</button>
+        <button id="reload" class="icon" title="Обновить · Ctrl+R" aria-label="Обновить">↻</button>
+      </div>
+      <form id="address-form"><span class="address-symbol" id="address-symbol">◎</span><input id="address" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-label="Адрес или поисковый запрос" placeholder="Адрес сайта или поиск" autocomplete="off" spellcheck="false"><button class="go" title="Перейти" aria-label="Перейти">↵</button></form>
+      <button id="password-offer" class="icon" hidden title="Сохранить введённый пароль" aria-label="Сохранить пароль">⚿</button>
+      <button id="zoom-page" title="Масштаб сайта · Ctrl + / − / 0">100%</button>
+      <button id="shield" class="shield" title="Управление передачей фокуса и видимости. Переключение перезагрузит вкладку."><span>◈</span><span id="shield-label">Фокус скрыт</span></button>
+      <button id="check" class="icon" title="Проверить сигналы" aria-label="Проверить сигналы">⌁</button>
+      <button id="toggle-side" class="icon" title="Боковая панель" aria-label="Боковая панель">◧</button>
+      <button id="browser-menu" class="icon" title="Настройки, история и пароли" aria-label="Меню браузера">⋮</button>
+    </div>
+  </header>
+  <aside id="side-header" hidden><select id="ai-provider" aria-label="AI провайдер"><option value="gemini">Gemini</option><option value="local">Still Local AI</option></select><button id="share-context" title="Прикрепить контекст страницы" aria-label="Прикрепить контекст страницы">▤</button><form id="side-form"><input id="side-address" aria-label="Адрес боковой панели" placeholder="Адрес боковой панели" spellcheck="false"><button title="Перейти" aria-label="Перейти">↵</button></form><button id="ai-popout" title="В отдельное AI PiP окно" aria-label="AI PiP">▣</button><button id="close-side" title="Закрыть панель" aria-label="Закрыть панель">×</button></aside>
+  <footer><span id="status">Готово</span><span><b id="private-status" hidden>ИНКОГНИТО</b> STILL <i></i> CHROMIUM <span id="engine">PREVIEW</span></span></footer>
+  <div id="toast" role="status" hidden></div>
+  <script src="shell.js"></script>
+</body>
+</html>

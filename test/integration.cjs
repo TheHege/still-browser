@@ -28,6 +28,8 @@ async function ready(tab) {
 async function run(api) {
   const results = [];
   const passed = (name, details) => { results.push({ name, passed: true, ...(details ? { details } : {}) }); console.log('PASS: ' + name); };
+  if (process.argv.includes('--ui-language-test')) { await require('./ui-language.cjs').run(api, { until, passed, delay }); return; }
+  if (process.argv.includes('--model-catalog-test')) { await require('./model-catalog-integration.cjs').run(api, { until, passed, delay }); return; }
   const out = api.testOutput || path.resolve(__dirname, '..', 'test-results');
   fs.mkdirSync(out, { recursive: true });
 
@@ -169,7 +171,9 @@ async function run(api) {
   await require('./features.cjs').run(api, { until, passed, delay });
   await require('./tab-tree.cjs').run(api, { until, ready, passed, delay });
   await require('./desktop-features.cjs').run(api, { until, passed, delay });
+  await require('./ui-language.cjs').run(api, { until, passed, delay });
   await require('./music-integration.cjs').run(api, { until, passed, delay });
+  await require('./model-catalog-integration.cjs').run(api, { until, passed, delay });
   await require('./ai-integration.cjs').run(api, { until, passed, delay });
 
   api.attachView(shielded);

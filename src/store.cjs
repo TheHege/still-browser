@@ -6,7 +6,7 @@ const { PRINT_DEFAULTS, ZOOM_STEPS, validatePrinting, searchQuery, suggestHistor
 const STANDARD = { focusProtection: false, visibilityProtection: false, adBlock: false, dnt: false, gpc: false, thirdPartyCookies: false, referrer: 'full', blockWebRTC: false, protectCanvas: false, reduceHardware: false };
 const BALANCED = { ...STANDARD, focusProtection: true, visibilityProtection: true, dnt: true, gpc: true, referrer: 'origin' };
 const PROTECTED = { ...BALANCED, adBlock: true, thirdPartyCookies: true, referrer: 'none', blockWebRTC: true, protectCanvas: true, reduceHardware: true };
-const DEFAULTS = { startup: 'home', startupURL: 'https://www.google.com/', searchEngine: 'google', zoom: 100, uiFont: 'Segoe UI', uiScale: 100, siteZoom: {}, printing: PRINT_DEFAULTS, historyView: 'list', historyEnabled: true, historyDays: 90, passwordManager: true, passwordSavePrompt: true, passwordNeverOrigins: [], passkeys: true, privacyProfile: 'balanced', privacy: BALANCED, exceptions: [], customFilters: '' };
+const DEFAULTS = { language: 'ru', startup: 'home', startupURL: 'https://www.google.com/', searchEngine: 'google', zoom: 100, uiFont: 'Segoe UI', uiScale: 100, siteZoom: {}, printing: PRINT_DEFAULTS, historyView: 'list', historyEnabled: true, historyDays: 90, passwordManager: true, passwordSavePrompt: true, passwordNeverOrigins: [], passkeys: true, privacyProfile: 'balanced', privacy: BALANCED, exceptions: [], customFilters: '' };
 const PRESETS = { standard: STANDARD, balanced: BALANCED, protected: PROTECTED };
 
 function atomicJSON(file, data) {
@@ -27,7 +27,7 @@ function webOrigin(input) {
 function validateSettings(input, previous = DEFAULTS) {
   const result = { ...structuredClone(previous) };
   for (const key of ['historyEnabled', 'passwordManager', 'passwordSavePrompt', 'passkeys']) if (key in input) { if (typeof input[key] !== 'boolean') throw new Error('Некорректный параметр ' + key); result[key] = input[key]; }
-  for (const [key, choices] of Object.entries({ historyView: ['list', 'tree'], startup: ['home', 'blank', 'custom'], searchEngine: ['google', 'duckduckgo', 'bing'], privacyProfile: ['standard', 'balanced', 'protected', 'custom'] })) {
+  for (const [key, choices] of Object.entries({ language: ['ru', 'en'], historyView: ['list', 'tree'], startup: ['home', 'blank', 'custom'], searchEngine: ['google', 'duckduckgo', 'bing'], privacyProfile: ['standard', 'balanced', 'protected', 'custom'] })) {
     if (key in input) { if (!choices.includes(input[key])) throw new Error('Некорректный параметр ' + key); result[key] = input[key]; }
   }
   for (const [key, min, max] of [['zoom', 50, 200], ['uiScale', 80, 150], ['historyDays', 1, 365]]) if (key in input) {

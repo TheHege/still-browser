@@ -1,34 +1,34 @@
 {
-  "version": "b12774",
+  "version": "b12977",
   "runtimes": {
     "cpu": [
       {
-        "name": "llama-b12774-bin-win-cpu-x64.zip",
-        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12774/llama-b12774-bin-win-cpu-x64.zip",
-        "size": 25288075,
-        "sha256": "44b70b20f3374eec3d16a002beceefef33cc3565678caeb3eea5f6cacba61836"
+        "name": "llama-b12977-bin-win-cpu-x64.zip",
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-cpu-x64.zip",
+        "size": 25598865,
+        "sha256": "1c61e1b217253870cd32b1f8b066c8d9873776b30a3f26720f33468361dd78f8"
       }
     ],
     "vulkan": [
       {
-        "name": "llama-b12774-bin-win-vulkan-x64.zip",
-        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12774/llama-b12774-bin-win-vulkan-x64.zip",
-        "size": 39160850,
-        "sha256": "d29a16265d26ef7598209caaf1a544cbfa6abe2858c24b0ce4ae6bff87a76f22"
+        "name": "llama-b12977-bin-win-vulkan-x64.zip",
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-vulkan-x64.zip",
+        "size": 38599391,
+        "sha256": "7eb25d19b6279242eadcd6bca45a1ffb2660b7de7fe074014ae6e2dc739c511f"
       }
     ],
     "cuda": [
       {
         "name": "cudart-llama-bin-win-cuda-13.5-x64.zip",
-        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12774/cudart-llama-bin-win-cuda-13.5-x64.zip",
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/cudart-llama-bin-win-cuda-13.5-x64.zip",
         "size": 426314199,
         "sha256": "c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba"
       },
       {
-        "name": "llama-b12774-bin-win-cuda-13.5-x64.zip",
-        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12774/llama-b12774-bin-win-cuda-13.5-x64.zip",
-        "size": 226955179,
-        "sha256": "28ebbb62c43039b54e3e0b6da9c2cf869c5747ddb5731070684a2c5ec106638f"
+        "name": "llama-b12977-bin-win-cuda-13.5-x64.zip",
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-cuda-13.5-x64.zip",
+        "size": 234761095,
+        "sha256": "9498ee96fc0f1864422d0d9cc82edb0d5e604e3dc1b4dc80560d356a5d623a6e"
       }
     ]
   },
@@ -52,5 +52,131 @@
         "role": "projector"
       }
     ]
-  }
+  },
+  "models": [
+    {
+      "id": "qwen35-4b-q4km",
+      "name": "Qwen3.5-4B Q4_K_M",
+      "revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+      "files": [
+        {
+          "name": "Qwen3.5-4B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf",
+          "size": 3032091584,
+          "sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+          "role": "model"
+        },
+        {
+          "name": "mmproj-Qwen3.5-4B-BF16.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/mmproj-Qwen3.5-4B-BF16.gguf",
+          "size": 675569120,
+          "sha256": "aebc8a348f0be53d0eb7efc28fd2a42aa224c800a6c83fc9d42d5b96c7fa47c0",
+          "role": "projector"
+        }
+      ]
+    },
+    {
+      "id": "bolt-e4b-q4km",
+      "name": "Nemotron 3.5 Bolt E4B Q4_K_M",
+      "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "revision": "f42033d1f1cbbb6c01610ee05d33644e7a611f49",
+      "architecture": "gemma4",
+      "files": [
+        {
+          "name": "Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/resolve/f42033d1f1cbbb6c01610ee05d33644e7a611f49/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+          "size": 6180446624,
+          "sha256": "813360d24b7a366bd376f6ad479d4064d33c00568a9ca69eee514832f31f6514",
+          "role": "model"
+        },
+        {
+          "name": "Nemotron-3.5-Bolt-E4B-mmproj-BF16.gguf",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/resolve/f42033d1f1cbbb6c01610ee05d33644e7a611f49/Nemotron-3.5-Bolt-E4B-mmproj-BF16.gguf",
+          "size": 991551840,
+          "sha256": "c63a6789192d19d8880b0a63c2d56cbda10a3e8f647ed3fd25deceb0bd00244b",
+          "role": "projector"
+        }
+      ]
+    },
+    {
+      "id": "gemma4-e4b-q4",
+      "name": "Gemma 4 E4B Q4_0",
+      "repository": "ggml-org/gemma-4-E4B-it-GGUF",
+      "source": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF",
+      "revision": "8903cb408c7df39cde2ed15fac397e6d7be92951",
+      "architecture": "gemma4",
+      "files": [
+        {
+          "name": "gemma-4-E4B-it-Q4_0.gguf",
+          "url": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/8903cb408c7df39cde2ed15fac397e6d7be92951/gemma-4-E4B-it-Q4_0.gguf",
+          "size": 4590807392,
+          "sha256": "a555b900214b477d8880e7832e0b8925e139b0159640036b09fe472b6f2097f2",
+          "role": "model"
+        },
+        {
+          "name": "mmproj-gemma-4-E4B-it-BF16.gguf",
+          "url": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/8903cb408c7df39cde2ed15fac397e6d7be92951/mmproj-gemma-4-E4B-it-BF16.gguf",
+          "size": 991552288,
+          "sha256": "fc1c6a1b566041bf41268b388bf59f0431ab86b3f4a7e34e996c0b4772509e37",
+          "role": "projector"
+        }
+      ]
+    },
+    {
+      "id": "bolt-e2b-q4km",
+      "name": "Nemotron 3.5 Bolt E2B Q4_K_M",
+      "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+      "revision": "2d9e14bfc11f514814d65fd3c1f7126ded6cc524",
+      "architecture": "gemma4",
+      "files": [
+        {
+          "name": "Nemotron-3.5-Bolt-E2B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB/resolve/2d9e14bfc11f514814d65fd3c1f7126ded6cc524/Nemotron-3.5-Bolt-E2B-Q4_K_M.gguf",
+          "size": 4094252352,
+          "sha256": "ca72b685d193c997f7a118aa00d95bf82b6ca69de7b91e540b4b602ac570c014",
+          "role": "model"
+        }
+      ]
+    },
+    {
+      "id": "qwen4-35b-a3b-q4km",
+      "name": "Qwen4-35B-A3B Q4_K_M",
+      "repository": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "source": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+      "revision": "d41263c4956a3c8eaec6b6f3b7139b0f82fb7f2e",
+      "architecture": "qwen4moe",
+      "files": [
+        {
+          "name": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/d41263c4956a3c8eaec6b6f3b7139b0f82fb7f2e/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+          "size": 10948032,
+          "sha256": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c",
+          "role": "model"
+        },
+        {
+          "name": "Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/d41263c4956a3c8eaec6b6f3b7139b0f82fb7f2e/Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+          "size": 27989660224,
+          "sha256": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634",
+          "role": "model"
+        },
+        {
+          "name": "Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/d41263c4956a3c8eaec6b6f3b7139b0f82fb7f2e/Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+          "size": 4897230240,
+          "sha256": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7",
+          "role": "model"
+        },
+        {
+          "name": "mmproj-Qwen4-35B-A3B-Q8_0.gguf",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/d41263c4956a3c8eaec6b6f3b7139b0f82fb7f2e/mmproj-Qwen4-35B-A3B-Q8_0.gguf",
+          "size": 614194208,
+          "sha256": "a9a7a9f782a7865bf7df063814d0c7914d4c726979c397f9bcad7bd8a79cc491",
+          "role": "projector"
+        }
+      ]
+    }
+  ]
 }

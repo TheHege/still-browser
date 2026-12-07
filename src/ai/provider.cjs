@@ -23,7 +23,7 @@ class LocalAIProvider extends AIProvider {
   open() { return this.openPanel(); }
   changed() { this.emit('state'); }
   current() { return this.data.chats.find(chat => chat.id === this.data.current); }
-  snapshot() { return { current: this.data.current, chats: this.data.chats.map(chat => ({ id: chat.id, title: chat.title, updatedAt: chat.updatedAt })), conversation: structuredClone(this.current()), running: this.running ? { chatId: this.running.chatId, messageId: this.running.messageId } : null }; }
+  snapshot() { return { current: this.data.current, chats: this.data.chats.map(chat => ({ id: chat.id, title: chat.title, empty: !chat.messages.length, updatedAt: chat.updatedAt })), conversation: structuredClone(this.current()), running: this.running ? { chatId: this.running.chatId, messageId: this.running.messageId } : null }; }
   newChat() { const chat = { id: randomUUID(), title: 'Новый диалог', messages: [], draft: { text: '', attachments: [] }, updatedAt: Date.now() }; this.data.chats.push(chat); this.data.current = chat.id; this.save(); this.changed(); return chat; }
   select(id) { if (!this.data.chats.some(chat => chat.id === id)) throw new Error('Диалог не найден.'); this.data.current = id; this.changed(); this.save(); }
   delete(id) { if (this.running?.chatId === id) throw new Error('Сначала останови ответ в этом диалоге.'); this.data.chats = this.data.chats.filter(chat => chat.id !== id); if (!this.current()) this.data.current = this.data.chats[0]?.id; if (!this.current()) this.newChat(); this.save(); this.changed(); }

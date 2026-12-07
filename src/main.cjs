@@ -6,6 +6,9 @@ const { randomUUID } = require('node:crypto');
 const { pathToFileURL } = require('node:url');
 const { normalizeAddress, allowedNavigation } = require('./navigation.cjs');
 const { BrowserStore } = require('./store.cjs');
+const i18n = require('./ui/i18n.js');
+const t = value => i18n.translate(value, browserStore?.settings.language);
+const localizeMenu = items => i18n.menu(items, browserStore?.settings.language);
 const { NetworkPrivacy, thirdParty } = require('./network-privacy.cjs');
 const { createAuthenticator } = require('./device-auth.cjs');
 const { platformInfo } = require('./platform.cjs');
@@ -16,6 +19,7 @@ const { MusicFeature, musicURL } = require('./music-feature.cjs');
 const { StillAI } = require('./ai/index.cjs');
 const { isManagementURL, installManagement, savePasswordFromPage, captureAttempt, fillPassword } = require('./browser-features.cjs');
 
+const buildMenu = items => Menu.buildFromTemplate(localizeMenu(items));
 const ROOT = path.resolve(__dirname, '..');
 const lifecycleTesting = process.argv.includes('--ai-lifecycle-test');
 const testing = process.argv.includes('--integration-test') || lifecycleTesting;
@@ -232,16 +236,16 @@ function bindContents(tab, isSide = false) {
   });
   wc.on('context-menu', (_event, params) => {
     const template = [];
-    if (allowedNavigation(params.linkURL)) template.push({ label: 'Открыть ссылку в новой вкладке', click: () => createTab(params.linkURL, { privateContext: tab.privateContext, enabled: tab.enabled, parentId: isSide ? null : tab.id }) });
+    if (allowedNavigation(params.linkURL)) template.push({ label: t('Открыть ссылку в новой вкладке'), click: () => createTab(params.linkURL, { privateContext: tab.privateContext, enabled: tab.enabled, parentId: isSide ? null : tab.id }) });
     if (params.isEditable) template.push({ role: 'undo' }, { role: 'redo' }, { type: 'separator' }, { role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' });
     else if (params.selectionText) template.push({ role: 'copy' });
-    template.push({ type: 'separator' }, { label: 'Обновить', click: () => wc.reload() });
+    template.push({ type: 'separator' }, { label: t('Обновить'), click: () => wc.reload() });
     if (!tab.privateContext && !tab.management) template.push(
-      { label: 'Сохранить пароль со страницы', click: () => runFeature(() => savePasswordFromPage(featureAPI)) },
-      { label: 'Сохранить страницу и доступные ответы', click: () => runFeature(() => captureAttempt(featureAPI)) }
+      { label: t('Сохранить пароль со страницы'), click: () => runFeature(() => savePasswordFromPage(featureAPI)) },
+      { label: t('Сохранить страницу и доступные ответы'), click: () => runFeature(() => captureAttempt(featureAPI)) }
     );
-    template.push({ type: 'separator' }, { label: 'Настройки Still', click: () => openManagement('settings') });
-    Menu.buildFromTemplate(template).popup({ window: win });
+    template.push({ type: 'separator' }, { label: t('Настройки Still'), click: () => openManagement('settings') });
+    buildMenu(template).popup({ window: win });
   });
   wc.on('before-input-event', (event, input) => {
     if (tabShortcut(event, input)) return;
@@ -289,7 +293,7 @@ function createTab(url = 'still://home/', options = {}) {
   if (context?.retired) throw new Error('Сессия инкогнито уже закрыта.');
   const parent = pages.get(options.parentId);
   const tab = {
-    id: nextId++, view: createView(options.webPreferences, enabled, options.webContents, managing ? managementSession : context?.session || browsingSession), title: 'Новая вкладка',
+    id: nextId++, view: createView(options.webPreferences, enabled, options.webContents, managing ? managementSession : context?.session || browsingSession), title: t('Новая вкладка'),
     url: url || 'about:blank', loading: false, enabled,
     applied: null, error: '', privateContext: context, management: managing,
     parentId: parent && parent.privateContext === context && !managing && !parent.management ? parent.id : null, collapsed: false,
@@ -313,25 +317,25 @@ function openManagement(section = 'settings') {
 }
 function runFeature(operation) { Promise.resolve().then(operation).catch(error => dialog.showMessageBox(win, { type: 'info', message: error.message })); }
 function openBrowserMenu() {
-  Menu.buildFromTemplate([
-    { label: 'Настройки', click: () => openManagement('settings') },
-    { label: platform.mac ? 'История · ⌘Y' : 'История · Ctrl+H', click: () => openManagement('history') },
-    { label: 'Менеджер паролей и passkey', click: () => openManagement('passwords') },
-    { label: 'Перенос музыки · Яндекс → YouTube Music', click: () => openManagement('music') },
-    { label: 'AI · Local Models и PiP', click: () => openManagement('ai') },
-    { label: 'Сохранённые страницы и ответы', click: () => openManagement('attempts') },
-    { label: 'Подготовить контекст страницы для Gemini', click: () => runFeature(async () => { await desktop.prepareContext(); openManagement('assistant'); }) },
-    { label: 'Масштаб: ' + (desktop?.zoomFor(pages.get(activeId)) || 100) + '%', submenu: [
-      { label: 'Увеличить', accelerator: 'CommandOrControl+Plus', click: () => runFeature(() => desktop.changeZoom(pages.get(activeId), 1)) },
-      { label: 'Уменьшить', accelerator: 'CommandOrControl+-', click: () => runFeature(() => desktop.changeZoom(pages.get(activeId), -1)) },
-      { label: 'Сбросить', accelerator: 'CommandOrControl+0', click: () => runFeature(() => desktop.changeZoom(pages.get(activeId), 0)) }
+  buildMenu([
+    { label: t('Настройки'), click: () => openManagement('settings') },
+    { label: platform.mac ? t('История · ⌘Y') : t('История · Ctrl+H'), click: () => openManagement('history') },
+    { label: t('Менеджер паролей и passkey'), click: () => openManagement('passwords') },
+    { label: t('Перенос музыки · Яндекс → YouTube Music'), click: () => openManagement('music') },
+    { label: t('AI · Local Models и PiP'), click: () => openManagement('ai') },
+    { label: t('Сохранённые страницы и ответы'), click: () => openManagement('attempts') },
+    { label: t('Подготовить контекст страницы для Gemini'), click: () => runFeature(async () => { await desktop.prepareContext(); openManagement('assistant'); }) },
+    { label: t('Масштаб: ') + (desktop?.zoomFor(pages.get(activeId)) || 100) + '%', submenu: [
+      { label: t('Увеличить'), accelerator: 'CommandOrControl+Plus', click: () => runFeature(() => desktop.changeZoom(pages.get(activeId), 1)) },
+      { label: t('Уменьшить'), accelerator: 'CommandOrControl+-', click: () => runFeature(() => desktop.changeZoom(pages.get(activeId), -1)) },
+      { label: t('Сбросить'), accelerator: 'CommandOrControl+0', click: () => runFeature(() => desktop.changeZoom(pages.get(activeId), 0)) }
     ] },
-    { label: 'Печать…', accelerator: 'CommandOrControl+P', click: () => runFeature(() => desktop.print()) },
-    { label: 'Сохранить в PDF…', click: () => runFeature(() => desktop.savePDF()) },
-    { label: 'Настройки печати', click: () => openManagement('printing') },
+    { label: t('Печать…'), accelerator: 'CommandOrControl+P', click: () => runFeature(() => desktop.print()) },
+    { label: t('Сохранить в PDF…'), click: () => runFeature(() => desktop.savePDF()) },
+    { label: t('Настройки печати'), click: () => openManagement('printing') },
     { type: 'separator' },
-    { label: 'Сохранить пароль со страницы', click: () => runFeature(() => savePasswordFromPage(featureAPI)) },
-    { label: 'Заполнить сохранённый пароль', click: () => runFeature(async () => {
+    { label: t('Сохранить пароль со страницы'), click: () => runFeature(() => savePasswordFromPage(featureAPI)) },
+    { label: t('Заполнить сохранённый пароль'), click: () => runFeature(async () => {
       const tab = lastWebTab; if (!tab || !pages.has(tab.id) || tab.privateContext) throw new Error('Открой сайт в обычной вкладке.');
       const origin = new URL(tab.view.webContents.getURL()).origin;
       const records = (await browserStore.listPasswords()).filter(item => item.origin === origin);
@@ -339,7 +343,7 @@ function openBrowserMenu() {
       const choice = await dialog.showMessageBox(win, { message: 'Заполнить пароль для ' + origin + '?', buttons: [...records.map(item => item.username || 'Без логина'), 'Отмена'], defaultId: records.length, cancelId: records.length });
       if (records[choice.response]) await fillPassword(featureAPI, records[choice.response].id);
     }) },
-    { label: 'Сохранить страницу и доступные ответы', click: () => runFeature(() => captureAttempt(featureAPI)) }
+    { label: t('Сохранить страницу и доступные ответы'), click: () => runFeature(() => captureAttempt(featureAPI)) }
   ]).popup({ window: win });
 }
 
@@ -456,19 +460,19 @@ function makeTrayIcon(wifi = false) {
 
 function updateTrayMenu() {
   if (!tray || tray.isDestroyed()) return;
-  trayMenu = Menu.buildFromTemplate([
-    { label: 'Показать Still', id: 'show', click: restoreFromTray },
-    { label: 'Свернуть в трей', id: 'hide', enabled: !hiddenInTray, click: hideToTray },
-    { label: platform.mac ? 'Окно без значка в Dock' : 'Окно без кнопки на панели задач', id: 'taskbarless', type: 'checkbox', checked: taskbarHidden, click: () => setTaskbarHidden(!taskbarHidden) },
+  trayMenu = buildMenu([
+    { label: t('Показать Still'), id: 'show', click: restoreFromTray },
+    { label: t('Свернуть в трей'), id: 'hide', enabled: !hiddenInTray, click: hideToTray },
+    { label: platform.mac ? t('Окно без значка в Dock') : t('Окно без кнопки на панели задач'), id: 'taskbarless', type: 'checkbox', checked: taskbarHidden, click: () => setTaskbarHidden(!taskbarHidden) },
     { type: 'separator' },
-    { label: 'Новая вкладка инкогнито', id: 'private', click: () => { restoreFromTray(); createPrivateTab(); focusAddress(); } },
-    { label: platform.shortcutLabel + (trayShortcutRegistered ? ' — скрыть / показать' : ' занято другим приложением'), enabled: false },
+    { label: t('Новая вкладка инкогнито'), id: 'private', click: () => { restoreFromTray(); createPrivateTab(); focusAddress(); } },
+    { label: platform.shortcutLabel + (trayShortcutRegistered ? t(' — скрыть / показать') : t(' занято другим приложением')), enabled: false },
     { type: 'separator' },
-    { label: 'Выйти из Still', id: 'quit', click: () => app.quit() }
+    { label: t('Выйти из Still'), id: 'quit', click: () => app.quit() }
   ]);
   tray.setContextMenu(trayMenu);
   tray.setImage(makeTrayIcon(taskbarHidden));
-  tray.setToolTip(hiddenInTray ? 'Still — в трее. Нажми, чтобы открыть.' : taskbarHidden ? 'Still — окно без кнопки на панели задач' : 'Still — браузер');
+  tray.setToolTip(hiddenInTray ? t('Still — в трее. Нажми, чтобы открыть.') : taskbarHidden ? t('Still — окно без кнопки на панели задач') : t('Still — браузер'));
 }
 
 function setTaskbarHidden(enabled) {
@@ -579,6 +583,11 @@ function trustedUI(event) {
   return win && ((event.sender === win.webContents && event.senderFrame === win.webContents.mainFrame && event.senderFrame.url === UI_URL) || (treeView && event.sender === treeView.webContents && event.senderFrame === treeView.webContents.mainFrame && event.senderFrame.url === TREE_URL) || popup?.trusted(event));
 }
 
+ipcMain.on('still:locale', event => {
+  const url = event.senderFrame?.url || '';
+  const internal = url.startsWith('still://') || url.startsWith(pathToFileURL(path.join(__dirname, 'ui') + path.sep).href);
+  event.returnValue = internal ? browserStore?.settings.language || 'ru' : null;
+});
 ipcMain.on('still:page-policy', event => {
   const tab = tabForContents(event.sender);
   const topURL = tab?.view.webContents.getURL() || tab?.url || event.senderFrame?.url || '';
@@ -714,8 +723,8 @@ function registerInternalPages(targetSession) {
         routes[host + '/ai-settings.js'] = 'ai/settings.js';
       }
     }
-    let name = routes[url.hostname + url.pathname];
-    if (url.hostname === 'ai') { const relative = url.pathname === '/' ? 'chat.html' : decodeURIComponent(url.pathname.slice(1)); const base = path.join(__dirname, 'ui', 'ai'), file = path.resolve(base, relative); if (file.startsWith(base + path.sep) && fs.existsSync(file) && fs.statSync(file).isFile() && /\.(html|css|js|woff2?|ttf)$/.test(file)) name = 'ai/' + relative; }
+    let name = url.pathname === '/i18n.js' ? 'i18n.js' : routes[url.hostname + url.pathname];
+    if (!name && url.hostname === 'ai') { const relative = url.pathname === '/' ? 'chat.html' : decodeURIComponent(url.pathname.slice(1)); const base = path.join(__dirname, 'ui', 'ai'), file = path.resolve(base, relative); if (file.startsWith(base + path.sep) && fs.existsSync(file) && fs.statSync(file).isFile() && /\.(html|css|js|woff2?|ttf)$/.test(file)) name = 'ai/' + relative; }
     if (!name) return new Response('Not found', { status: 404 });
     const extension = path.extname(name);
     const type = extension === '.js' ? 'text/javascript' : extension === '.css' ? 'text/css' : extension === '.woff2' ? 'font/woff2' : extension === '.woff' ? 'font/woff' : extension === '.ttf' ? 'font/ttf' : 'text/html';
@@ -780,8 +789,15 @@ async function start() {
         if ('zoom' in changed || 'siteZoom' in changed) desktop.applyZoom(tab);
         if ('privacy' in changed || 'privacyProfile' in changed) { tab.enabled = defaultShield; tab.applied = null; tab.view.webContents.setBackgroundThrottling(!tab.enabled); }
       }
-      if ('uiFont' in changed || 'uiScale' in changed) { popup.close(); desktop.refreshAppearance(); layout(); }
+      if ('language' in changed || 'uiFont' in changed || 'uiScale' in changed) { popup.close(); desktop.refreshAppearance(); layout(); }
       if ('passwordManager' in changed || 'passwordSavePrompt' in changed || 'passwordNeverOrigins' in changed) for (const entry of offers.pending.values()) if (!offers.eligible(pages.get(entry.tabId), entry.origin)) offers.clear(entry.tabId);
+      if ('language' in changed) {
+        for (const wc of require('electron').webContents.getAllWebContents()) {
+          const url = wc.getURL();
+          if (url.startsWith('still://') || url.startsWith(pathToFileURL(path.join(__dirname, 'ui') + path.sep).href)) wc.send('still:language', browserStore.settings.language);
+        }
+        updateTrayMenu();
+      }
       publish();
     }
   };
@@ -796,13 +812,13 @@ async function start() {
   win.webContents.on('before-input-event', (event, input) => {
     if (input.type === 'keyDown' && (input.control || input.meta) && input.key.toLowerCase() === 'p') { event.preventDefault(); runFeature(() => desktop.print()); }
   });
-  Menu.setApplicationMenu(platform.mac ? Menu.buildFromTemplate([
+  Menu.setApplicationMenu(platform.mac ? buildMenu([
     { role: 'appMenu', label: 'Still' },
-    { label: 'Файл', submenu: [
-      { label: 'Новая вкладка', accelerator: 'Command+T', click: () => createTab() },
-      { label: 'Новое инкогнито', accelerator: 'Command+Shift+N', click: () => createPrivateTab() },
-      { label: 'Настройки', accelerator: 'Command+,', click: () => openManagement() },
-      { label: 'Закрыть вкладку', accelerator: 'Command+W', click: () => closeTab(activeId) }
+    { label: t('Файл'), submenu: [
+      { label: t('Новая вкладка'), accelerator: 'Command+T', click: () => createTab() },
+      { label: t('Новое инкогнито'), accelerator: 'Command+Shift+N', click: () => createPrivateTab() },
+      { label: t('Настройки'), accelerator: 'Command+,', click: () => openManagement() },
+      { label: t('Закрыть вкладку'), accelerator: 'Command+W', click: () => closeTab(activeId) }
     ] },
     { role: 'editMenu' }, { role: 'viewMenu' }, { role: 'windowMenu' }
   ]) : null);

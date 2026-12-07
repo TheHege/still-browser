@@ -25,7 +25,7 @@ if ($('focus-value')) {
   const log = name => {
     window.observedEvents.push(name);
     const item = document.createElement('li');
-    const time = document.createElement('time'); time.textContent = new Date().toLocaleTimeString('ru-RU');
+    const time = document.createElement('time'); time.textContent = new Date().toLocaleTimeString(window.StillI18n.language === 'en' ? 'en-US' : 'ru-RU');
     const text = document.createElement('span'); text.textContent = name;
     item.append(time, text); $('events').prepend(item);
     while ($('events').children.length > 40) $('events').lastChild.remove();
@@ -35,14 +35,14 @@ if ($('focus-value')) {
   document.addEventListener('visibilitychange', () => log('document.visibilitychange → ' + document.visibilityState));
   for (const type of ['copy', 'cut', 'paste', 'keydown']) document.addEventListener(type, () => log('document.' + type));
   for (const field of document.querySelectorAll('input')) {
-    field.addEventListener('focus', () => { window.fieldFocusCount++; $('input-status').textContent = 'Фокус: ' + field.getAttribute('aria-label'); });
+    field.addEventListener('focus', () => { window.fieldFocusCount++; $('input-status').textContent = window.StillI18n.t('Фокус: ') + field.getAttribute('aria-label'); });
     field.addEventListener('blur', () => { window.fieldBlurCount++; });
   }
   if ($('clear-events')) $('clear-events').onclick = () => { window.observedEvents = []; $('events').replaceChildren(); update(); };
   if ($('frame-origin')) $('frame-origin').textContent = location.origin;
   if ($('api-integrity')) {
     const native = Function.prototype.toString.call(Document.prototype.hasFocus).includes('[native code]');
-    $('api-integrity').textContent = native ? 'hasFocus выглядит нативным по toString. Это только одна поверхностная проверка.' : 'hasFocus переопределён: это видно через Function.prototype.toString.';
+    $('api-integrity').textContent = native ? window.StillI18n.t('hasFocus выглядит нативным по toString. Это только одна поверхностная проверка.') : window.StillI18n.t('hasFocus переопределён: это видно через Function.prototype.toString.');
   }
   if ($('worker-check')) $('worker-check').onclick = () => {
     const blobURL = URL.createObjectURL(new Blob(['postMessage({cpu:navigator.hardwareConcurrency,memory:navigator.deviceMemory,languages:navigator.languages})'], { type: 'text/javascript' }));
@@ -51,7 +51,7 @@ if ($('focus-value')) {
     try {
       worker = new Worker(blobURL);
       worker.onmessage = event => { $('worker-result').textContent = JSON.stringify({ page: { cpu: navigator.hardwareConcurrency, memory: navigator.deviceMemory, languages: navigator.languages }, worker: event.data }, null, 2); cleanup(); };
-      worker.onerror = () => { $('worker-result').textContent = 'Не удалось запустить Worker.'; cleanup(); };
+      worker.onerror = () => { $('worker-result').textContent = window.StillI18n.t('Не удалось запустить Worker.'); cleanup(); };
     } catch (error) { $('worker-result').textContent = error.message; cleanup(); }
   };
   update(); setInterval(update, 200);

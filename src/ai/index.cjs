@@ -61,7 +61,7 @@ class StillAI {
         if (inference) { this.engine.recovery = null; await this.engine.unload(); } if (splitChanged) await this.split.unload();
         this.settings.update(payload); if (splitChanged && this.settings.value.splitEnabled) this.split.prepare(); if ('screenShortcut' in payload) this.capture.configure(this.settings.value.screenShortcut); if (!this.settings.value.internetEnabled) { this.web.cancel(); this.browserSearch.cancel(); } this.windows.apply(); this.notify(); break;
       }
-      case 'model-download': await this.background(async () => { const model = await this.manager.installDefault(); if (!this.settings.value.model) this.settings.update({ model: model.id }); }); break;
+      case 'model-download': { const id = payload || require('./catalog.json').model.id; if (!(require('./catalog.json').models || []).some(model => model.id === id)) throw new Error('Неизвестная модель каталога.'); await this.background(async () => { const model = await this.manager.installCatalog(id); if (!this.settings.value.model) this.settings.update({ model: model.id }); }); break; }
       case 'download-stop': this.manager.cancel(); break;
       case 'model-import': {
         const choice = await dialog.showOpenDialog(this.api.window(), { title: 'Выбери GGUF модели', properties: ['openFile'], filters: [{ name: 'GGUF', extensions: ['gguf'] }] }); if (choice.canceled) break;
